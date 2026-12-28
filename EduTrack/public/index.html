@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EduTrack student management dashboard">
+  <title>EduTrack | Student Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">E</span><span>EduTrack</span></a>
+      <div class="nav-label">WORKSPACE</div>
+      <a class="nav-item active" href="#"><span>▦</span> Overview</a>
+      <a class="nav-item" href="#students-section"><span>♙</span> Students</a>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✦</div><strong>Need a hand?</strong><p>Manage your student records with ease.</p></div>
+        <div class="profile"><div class="avatar">SA</div><div><strong>School Admin</strong><small>Administrator</small></div><span class="dots">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">MONDAY, DECEMBER 29, 2026</div><h1>Overview</h1></div>
+        <div class="top-actions"><span class="status-dot"></span><span class="online-text">System online</span><button class="primary-btn" id="addStudentTop">＋ Add student</button></div>
+      </header>
+
+      <section class="welcome">
+        <div><div class="welcome-kicker">YOUR CAMPUS, ORGANIZED</div><h2>Good morning, Admin <span>✦</span></h2><p>Here’s what’s happening with your students today.</p></div>
+        <div class="welcome-art" aria-hidden="true"><div class="art-circle c1"></div><div class="art-circle c2"></div><div class="art-card">✎<br><small>LEARN<br>GROW</small></div></div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card"><div class="stat-head"><span>Total students</span><span class="stat-icon purple">♙</span></div><div class="stat-number" id="totalCount">—</div><div class="stat-foot">All registered students</div></article>
+        <article class="stat-card"><div class="stat-head"><span>Active students</span><span class="stat-icon green">✓</span></div><div class="stat-number" id="activeCount">—</div><div class="stat-foot"><span class="tiny-dot green-bg"></span> Currently enrolled</div></article>
+        <article class="stat-card"><div class="stat-head"><span>Inactive students</span><span class="stat-icon orange">◷</span></div><div class="stat-number" id="inactiveCount">—</div><div class="stat-foot">Not currently active</div></article>
+        <article class="stat-card"><div class="stat-head"><span>Departments</span><span class="stat-icon blue">⌂</span></div><div class="stat-number" id="departmentCount">—</div><div class="stat-foot">Represented in records</div></article>
+      </section>
+
+      <section class="content-panel" id="students-section">
+        <div class="panel-heading"><div><div class="section-kicker">DIRECTORY</div><h2>Student records</h2><p>View, search, add and manage student information.</p></div><button class="primary-btn" id="addStudent">＋ Add student</button></div>
+        <div class="toolbar"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search by name, ID, email or department..."></label><select id="statusFilter" aria-label="Filter by status"><option value="">All statuses</option><option>Active</option><option>Inactive</option></select></div>
+        <div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>STUDENT ID</th><th>DEPARTMENT</th><th>SEMESTER</th><th>STATUS</th><th class="actions-col">ACTIONS</th></tr></thead><tbody id="studentRows"><tr><td colspan="6" class="loading">Loading student records...</td></tr></tbody></table></div>
+        <div class="table-footer"><span id="resultCount">Loading...</span><span>EduTrack Student Directory</span></div>
+      </section>
+      <footer>© 2026 EduTrack. Built for better campus management. <a href="https://github.com/shimu615" target="_blank" rel="noreferrer">GitHub ↗</a></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="studentModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header"><div><div class="section-kicker">STUDENT DETAILS</div><h2 id="modalTitle">Add a student</h2><p>Enter the student's information below.</p></div><button class="close-btn" id="closeModal" aria-label="Close">×</button></div>
+      <form id="studentForm">
+        <div class="form-grid">
+          <label>Student ID *<input name="student_id" placeholder="e.g. ET-1005" required maxlength="30"></label>
+          <label>Full name *<input name="name" placeholder="Student full name" required maxlength="100"></label>
+          <label>Email address *<input name="email" type="email" placeholder="name@example.com" required maxlength="120"></label>
+          <label>Phone number<input name="phone" placeholder="+8801XXXXXXXXX" maxlength="30"></label>
+          <label>Department *<select name="department" required><option value="">Select department</option><option>Computer Science</option><option>Business</option><option>Electrical Engineering</option><option>English</option><option>Economics</option><option>Other</option></select></label>
+          <label>Semester *<select name="semester" required><option value="">Select semester</option><option value="1">1st semester</option><option value="2">2nd semester</option><option value="3">3rd semester</option><option value="4">4th semester</option><option value="5">5th semester</option><option value="6">6th semester</option><option value="7">7th semester</option><option value="8">8th semester</option><option value="9">9th semester</option><option value="10">10th semester</option><option value="11">11th semester</option><option value="12">12th semester</option></select></label>
+          <label class="full-field">Status<select name="status"><option>Active</option><option>Inactive</option></select></label>
+        </div>
+        <div class="form-error" id="formError" role="alert"></div>
+        <div class="modal-actions"><button type="button" class="secondary-btn" id="cancelModal">Cancel</button><button type="submit" class="primary-btn" id="saveButton">Save student</button></div>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "edutrack-student-management",
+  "version": "1.0.0",
+  "description": "Full-stack student management system with Node.js, Express, SQLite and vanilla JavaScript",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "better-sqlite3": "^11.8.1",
+    "express": "^4.21.2"
+  }
+}
